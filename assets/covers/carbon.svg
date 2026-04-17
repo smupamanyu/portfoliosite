@@ -1,0 +1,14 @@
+<svg viewBox="0 0 300 300" width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1" fill="#A8845A" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="300" fill="#0D0C0B"/>
+  <rect width="300" height="300" fill="url(#dots)"/>
+  <rect x="60"  y="60"  width="180" height="180" fill="none" stroke="#A8845A" stroke-width=".5" opacity=".2"/>
+  <rect x="90"  y="90"  width="120" height="120" fill="none" stroke="#A8845A" stroke-width=".5" opacity=".2"/>
+  <rect x="120" y="120" width="60"  height="60"  fill="#A8845A" opacity=".07"/>
+  <line x1="60"  y1="60"  x2="240" y2="240" stroke="#A8845A" stroke-width=".5" opacity=".14"/>
+  <line x1="240" y1="60"  x2="60"  y2="240" stroke="#A8845A" stroke-width=".5" opacity=".14"/>
+</svg>
