@@ -251,7 +251,7 @@
       max-width: 52ch;
       line-height: 1.65;
     }
-    .accent-word { color: var(--accent); }
+    .accent-word { color: var(--accent); white-space: nowrap; }
     .sec-header {
       position: relative;
       margin-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -1109,24 +1109,8 @@
           <div class="sec-bg-word" aria-hidden="true">Design</div>
           <div class="sec-label">002 — Design</div>
           <h2 id="design-h" class="sec-title">Visual Work &amp;<br>Compositions</h2>
+          <p class="sec-sub">An archive of my visual work — each piece was inspired from a story, which morphed into an idea and was created with love. I design with <span class="accent-word">Adobe Illustrator</span>, <span class="accent-word">Figma</span> and <span class="accent-word">Photoshop</span>.</p>
         </div>
-
-        <div class="sec-intro">
-          <div class="sec-story reveal">
-            <p>An archive of my visual work — each piece was inspired from a story, which morphed into an idea and was created with love.</p>
-          </div>
-          <div class="reveal reveal-d1">
-            <div class="meta-group">
-              <p class="meta-lbl">Tools</p>
-              <div class="chips">
-                <span class="chip">Adobe Illustrator</span>
-                <span class="chip">Figma</span>
-                <span class="chip">Photoshop</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
