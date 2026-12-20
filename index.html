@@ -204,7 +204,6 @@
     .nav-overlay ul li:nth-child(3) a { transition-delay: .15s; }
     .nav-overlay ul li:nth-child(4) a { transition-delay: .20s; }
     .nav-overlay ul li:nth-child(5) a { transition-delay: .25s; }
-    .nav-overlay ul li:nth-child(6) a { transition-delay: .30s; }
     .nav-overlay ul a:hover { color: var(--accent); }
 
     /* ============================================================
@@ -252,6 +251,7 @@
       max-width: 52ch;
       line-height: 1.65;
     }
+    .accent-word { color: var(--accent); }
     .sec-header {
       position: relative;
       margin-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -637,15 +637,15 @@
       padding: var(--pad-sec) 0;
       background: var(--bg-alt);
     }
-    .video-intro {
+    .sec-intro {
       display: grid;
       grid-template-columns: 3fr 2fr;
       gap: 4rem;
       align-items: start;
       margin-bottom: clamp(2.5rem, 5vw, 4rem);
     }
-    .video-story { font-size: .98rem; color: var(--ink-muted); line-height: 1.78; }
-    .video-story p + p { margin-top: 1.2rem; }
+    .sec-story { font-size: .98rem; color: var(--ink-muted); line-height: 1.78; }
+    .sec-story p + p { margin-top: 1.2rem; }
     .meta-lbl {
       font-size: .6rem; font-weight: 500;
       letter-spacing: .18em; text-transform: uppercase;
@@ -751,16 +751,32 @@
     .video-desc { font-size: .84rem; color: var(--ink-muted); line-height: 1.65; }
 
     /* ============================================================
-       FUTURE / HORIZON
+       THANKS
     ============================================================ */
-    #future {
-      padding: clamp(3rem, 5vw, 5rem) 0 clamp(2rem, 4vw, 3.5rem);
+    #thanks {
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
       background: var(--bg);
+      overflow: hidden;
     }
-    .future-construction {
-      display: flex; justify-content: center; align-items: center;
+    .thanks { position: relative; text-align: center; }
+    .thanks .sec-bg-word { left: 50%; transform: translate(-50%,-50%); }
+    .thanks .sec-label::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--accent); opacity: .5;
     }
-    .future-construction svg { max-width: 200px; height: auto; opacity: .35; }
+    .thanks .sec-title em { font-style: italic; color: var(--accent); }
+    .thanks .hero-rule { margin: 1.75rem auto; }
+    .thanks-line {
+      font-family: var(--f-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      max-width: 34ch;
+      margin: 0 auto;
+    }
 
     /* ============================================================
        CONTACT
@@ -859,6 +875,19 @@
     }
     .form-submit:hover::before { transform: translateX(0); }
     .form-submit span { position: relative; z-index: 1; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+    .form-actions .form-submit { align-self: stretch; }
+    .form-cv {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .7rem; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      border: 1px solid var(--ink);
+      padding: calc(1rem - 1px) 2rem;
+      line-height: normal;
+      cursor: none;
+      transition: color var(--t-f), border-color var(--t-f);
+    }
+    .form-cv:hover { color: var(--accent); border-color: var(--accent); }
     .form-success {
       font-size: .83rem; color: var(--accent);
       letter-spacing: .04em; display: none;
@@ -898,7 +927,7 @@
       .about-grid { grid-template-columns: 1fr; }
       .about-photo { max-width: 240px; }
       .music-grid { grid-template-columns: repeat(2, 1fr); }
-      .video-intro { grid-template-columns: 1fr; gap: 2.5rem; }
+      .sec-intro { grid-template-columns: 1fr; gap: 2.5rem; }
       .contact-grid { grid-template-columns: 1fr; }
 
       .nav-links { display: none; }
@@ -993,7 +1022,6 @@
       <li><a href="#design">Design</a></li>
       <li><a href="#music">Music</a></li>
       <li><a href="#video">Video</a></li>
-      <li><a href="#future">Horizon</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -1009,7 +1037,7 @@
           <p class="hero-descriptor">Hey, I'm a creator. I go by,</p>
           <h1 class="hero-name">Upamanyu</h1>
           <div class="hero-rule" aria-hidden="true"></div>
-          <p class="hero-tagline">Designing systems,<br>sound, and stories.</p>
+          <p class="hero-tagline">Producing, Video Editing<br>and Designing, that's how I tell a story.</p>
           <a href="#design" class="hero-cta">
             Explore Work
             <span class="hero-cta-arrow" aria-hidden="true">↓</span>
@@ -1065,7 +1093,7 @@
           <div class="about-photo reveal reveal-d2">
             <div class="photo-border" aria-hidden="true"></div>
             <div class="photo-card">
-              <img src="profile.JPEG" alt="Upamanyu — portrait">
+              <img src="profile.jpeg" alt="Upamanyu — portrait">
             </div>
           </div>
         </div>
@@ -1081,8 +1109,24 @@
           <div class="sec-bg-word" aria-hidden="true">Design</div>
           <div class="sec-label">002 — Design</div>
           <h2 id="design-h" class="sec-title">Visual Work &amp;<br>Compositions</h2>
-          <p class="sec-sub">An archive of my visual work — each piece was inspired from a story, which morphed into an idea and was created with love.</p>
         </div>
+
+        <div class="sec-intro">
+          <div class="sec-story reveal">
+            <p>An archive of my visual work — each piece was inspired from a story, which morphed into an idea and was created with love.</p>
+          </div>
+          <div class="reveal reveal-d1">
+            <div class="meta-group">
+              <p class="meta-lbl">Tools</p>
+              <div class="chips">
+                <span class="chip">Adobe Illustrator</span>
+                <span class="chip">Figma</span>
+                <span class="chip">Photoshop</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
@@ -1099,7 +1143,7 @@
           <div class="sec-bg-word" aria-hidden="true">Music</div>
           <div class="sec-label">003 — Music</div>
           <h2 id="music-h" class="sec-title">My Sound</h2>
-          <p class="sec-sub">A curated selection of tracks — each one an attempt to shape a particular kind of atmosphere. FL Studio is my DAW of choice for music production.</p>
+          <p class="sec-sub">A curated selection of tracks — each one an attempt to shape a particular kind of atmosphere. <span class="accent-word">FL Studio</span> is my DAW of choice for music production.</p>
         </div>
         <div class="music-grid" id="music-grid"></div>
       </div>
@@ -1116,11 +1160,11 @@
           <h2 id="video-h" class="sec-title">Motion &amp; Narrative</h2>
         </div>
 
-        <div class="video-intro">
-          <div class="video-story reveal">
+        <div class="sec-intro">
+          <div class="sec-story reveal">
             <p>Video editing was the first creative discipline I took seriously. It started with video games. Basic cuts — trimming the silence, adding music, removing the stumbles — and slowly became something more deliberate, a lot more driven by impact: I find it very fascinating how rhythm, pacing, and the way audio and video in the right sequence can create a feeling of exhilaration.</p>
             <p>I'm drawn to editing in a way that leaves you feeling you just experienced something worth the wait, even if short. Something with impact, and something leaving your eyes aching for more. I pride myself on stylized color grading and beat syncing but also narrative driven, effects (VFX) heavy editing, that has come to be my signature style.</p>
-            <p>I specialize in editing montages, cinematic teasers, short sync-edits of video games, sports etc.. and music videos</p>
+            <p>I specialize in editing montages, cinematic teasers, short sync-edits of video games, sports, etc., and music videos</p>
           </div>
           <div class="reveal reveal-d1">
             <div class="meta-group">
@@ -1158,35 +1202,16 @@
     </section>
 
     <!-- ============================================================
-         FUTURE / HORIZON
+         THANKS
     ============================================================ -->
-    <section id="future" aria-labelledby="future-h">
+    <section id="thanks" aria-labelledby="thanks-h">
       <div class="container">
-        <div class="sec-header reveal">
-          <div class="sec-label">On the Horizon</div>
-          <h2 id="future-h" class="sec-title">What's Coming</h2>
-          <p class="sec-sub">New mediums, new questions. These spaces are being shaped.</p>
-        </div>
-        <div class="future-construction reveal">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110" aria-label="Under construction">
-            <g transform="translate(80,10)">
-              <polygon points="30,0 58,76 2,76" fill="#A8845A"/>
-              <rect x="4" y="22" width="52" height="8" fill="#F9F6F1" rx="1"/>
-              <rect x="-2" y="74" width="64" height="8" rx="2" fill="#7A746C"/>
-            </g>
-            <g transform="translate(180,10)">
-              <polygon points="30,0 58,76 2,76" fill="#A8845A"/>
-              <rect x="4" y="22" width="52" height="8" fill="#F9F6F1" rx="1"/>
-              <rect x="-2" y="74" width="64" height="8" rx="2" fill="#7A746C"/>
-            </g>
-            <g transform="translate(280,10)">
-              <polygon points="30,0 58,76 2,76" fill="#A8845A"/>
-              <rect x="4" y="22" width="52" height="8" fill="#F9F6F1" rx="1"/>
-              <rect x="-2" y="74" width="64" height="8" rx="2" fill="#7A746C"/>
-            </g>
-            <line x1="18" y1="40" x2="402" y2="40" stroke="#A8845A" stroke-width="1.2" stroke-dasharray="12 7"/>
-            <text x="210" y="100" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="5" fill="#7A746C">MORE SOON</text>
-          </svg>
+        <div class="thanks">
+          <div class="sec-bg-word" aria-hidden="true">Thanks</div>
+          <div class="sec-label reveal">Until Next Time</div>
+          <h2 id="thanks-h" class="sec-title reveal reveal-d1">Thanks for <em>visiting.</em></h2>
+          <div class="hero-rule reveal reveal-d2" aria-hidden="true"></div>
+          <p class="thanks-line reveal reveal-d3">I hope you leave with a few more questions than you came with.</p>
         </div>
       </div>
     </section>
@@ -1242,7 +1267,13 @@
                 <label class="form-lbl" for="f-msg">Message</label>
                 <textarea id="f-msg" name="message" class="form-textarea" placeholder="Tell me about your project or idea…" required></textarea>
               </div>
-              <button type="submit" class="form-submit"><span>Send Message</span></button>
+              <div class="form-actions">
+                <button type="submit" class="form-submit"><span>Send Message</span></button>
+                <a href="resume.pdf" class="form-cv" download="Upamanyu-Resume.pdf">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                  Download Resume
+                </a>
+              </div>
               <p class="form-success" id="form-success" role="status">Message received — I'll be in touch.</p>
             </form>
           </div>
@@ -1322,7 +1353,7 @@
       {
         id: 'equilibrium', svgPath: 'assets/designs/equilibrium.svg',
         title: 'Indus Continental Systems', category: 'Company Logo',
-        summary: 'Designed for the world - three mediums of war, held together by by a vison of peace.',
+        summary: 'Designed for the world - three mediums of war, held together by a vision of peace.',
         story: '"in order for me to write poetry that is not  political, I must listen to the birds; and in order to hear the birds; the warplanes must be silent." ~ Marwan Makhoul',
         process: 'The work evolved through dozens of iterations, exploring proportions, stroke weights, and fill densities. Early versions were too bubbly, I wanted something a little more serious and cold, something which exuded dominance like a soviet era icon. A machine of the cold war. The final piece found warmth through the cold war aesthetic, ironic, I know — It\'s meant to inspire hope, to make the warplanes silent, to instill confidence in the institutions by virtue of peace once again.',
         inspiration: 'Influenced by the different mediums of modern war. The Aeroplane fin representing air dominance, the swoosh around the world with a star represents naval power, and the internet connection bars represent the cyber domain. The piece is meant to be a symbol of peace, but it wears the history of war on its sleeve — a reminder that the path to equilibrium is often through conflict.',
@@ -1331,7 +1362,7 @@
       {
         id: 'meridian', svgPath: 'assets/designs/meridian.svg',
         title: 'Westgate Records', category: 'Record Label',
-        summary: 'A visual representation of the label\'s identity and values, and the place it was concieved at.',
+        summary: 'A visual representation of the label\'s identity and values, and the place it was conceived at.',
         story: 'A friend whom I consider a brother and I have been making music for the better part of a decade. We\'ve been through different phases in our relationship and in our music, but one thing that\'s been consistent is the name we\'ve used for our music, for the bond, for all the people we met along the way with whom we shared a love and passion for music: Westgate Records. It\'s a name that holds a lot of meaning for us — it\'s the name of a gate on the road facing side of our apartments where we generally exit and enter from. It\'s a silly name, but it\'s where we were made. The logo is meant to capture the essence of our music and our crew — it\'s a visual representation of the place where it all began, and the shared history that continues to inspire us.',
         process: 'I took one look at the gate and knew I wanted to use it as the basis for the logo. The design process was about distilling the gate\'s form into its most essential elements. The final design is a stylized representation of the gate, with clean lines and a bold silhouette that captures its distinctive shape.',
         inspiration: 'The West Gate, of course haha',
@@ -1342,16 +1373,16 @@
         title: 'The Eshvi Edition', category: 'Brand Design',
         summary: 'A visual identity for a boutique event organizer — combining languages and cultures',
         story: 'The Eshvi Edition is a boutique event organizer that curates intimate gatherings centered around music, art, and culture. The name "Eshvi" is derived from the Sanskrit word "Ishvi," meaning "lord" or "master," reflecting the brand\'s commitment to excellence and mastery in event curation. The logo is designed to capture the essence of the brand — a blend of elegance, creativity, and cultural fusion. These elements come together to create a unique experience for attendees.',
-        process: 'The design process involved exploring various ways to use both the Hindi Language and its Devnagri script as well as the english language and its Latin script to create a logo that felt cohesive and representative of the brand\'s identity. The final design uses colors such as pink to invoke a feeling of comfort and the a dark olive-veridian green to invoke a feeling of tranqulity and balance. But the shapes and colors are also made in a fun and playful way to reflect the brand\'s creative and vibrant spirit.',
-        inspiration: 'The Eshvi Editon\'s ethos of blending languages and cultures. The visual language of both fun and professionalism. The idea of balance and flow in design, reflecting the brand\'s commitment to creating memorable events.',
+        process: 'The design process involved exploring various ways to use both the Hindi Language and its Devanagari script as well as the english language and its Latin script to create a logo that felt cohesive and representative of the brand\'s identity. The final design uses colors such as pink to invoke a feeling of comfort and a dark olive-veridian green to invoke a feeling of tranquility and balance. But the shapes and colors are also made in a fun and playful way to reflect the brand\'s creative and vibrant spirit.',
+        inspiration: 'The Eshvi Edition\'s ethos of blending languages and cultures. The visual language of both fun and professionalism. The idea of balance and flow in design, reflecting the brand\'s commitment to creating memorable events.',
         constraints: 'Should simply be fun'
       },
       {
         id: 'vesper', svgPath: 'assets/designs/vesper.svg',
         title: 'Link - the Dating App', category: 'App Logo',
         summary: 'One of my earliest works. A logo for a dating app that emphasizes meaningful connections and shared moments.',
-        story: 'A dearest friend, and college roommate of mine once came up with a beautiful idea for a dating app, the first one I could actually see working and not resulting in broken hearts and STD\'s LMAO. The app was called Link, and unlike every other app whose alogrithm was optimised to keep you ON the app, this ones main goal was to connect you, to LINK to the people it thought you were the most compatible with, and then off you go.',
-        process: 'The design process involved first looking at the basic svg image that came in the standard library of a "link". I worked my way from there, and instead of it being two chains being linked together, it was two hearts. Then I thought, since the whole point was to get you off the app, it should not a closed loop, there should be away out, as soon as I saw a way out, I also saw the letters "L" and "I" forming and thus the final design was born.',
+        story: 'A dearest friend, and college roommate of mine once came up with a beautiful idea for a dating app, the first one I could actually see working and not resulting in broken hearts and STD\'s LMAO. The app was called Link, and unlike every other app whose algorithm was optimised to keep you ON the app, this one\'s main goal was to connect you, to LINK to the people it thought you were the most compatible with, and then off you go.',
+        process: 'The design process involved first looking at the basic svg image that came in the standard library of a "link". I worked my way from there, and instead of it being two chains being linked together, it was two hearts. Then I thought, since the whole point was to get you off the app, it should not be a closed loop, there should be a way out, as soon as I saw a way out, I also saw the letters "L" and "I" forming and thus the final design was born.',
         inspiration: 'The concept of connection and the idea of linking people together. The visual language of love and relationships, represented through the use of hearts. The desire to create a logo that felt both modern and timeless, reflecting the app\'s commitment to fostering meaningful connections.',
         constraints: 'Arcs only — no full circles. All arcs share the same baseline. A basic gradient used.'
       }
@@ -1359,32 +1390,32 @@
 
     const TRACKS = [
       {
-        id: 'goo-tai-shi', coverPath: 'assets/artworks/gootaishithumbnail.png',
+        id: 'goo-tai-shi', coverPath: 'assets/artworks/gootaishithumbnail.jpg',
         title: 'Goo Tai Shi', genre: 'Hip-Hop & EDM / Collab',
         roles: ['Songwriting', 'Cover Art'],
         note: 'A collab with Oxy. Our submission for the IFP 50 Hour music challenge S14, placing top 10 worldwide in the EDM category.',
         platformUrl: 'https://soundcloud.com/user-491313578/oxy-x-capn-nemo-goo-tai-shi'
       },
       {
-        id: 'so-much-better', coverPath: 'assets/artworks/somucbetterthmb.png',
+        id: 'so-much-better', coverPath: 'assets/artworks/somucbetterthmb.jpg',
         title: 'So Much Better', genre: 'Hip-Hop & R&B / Solo',
         roles: ['Production', 'Songwriting', 'Cover Art'],
         note: 'A solo release. The feeling of coming out the other side of something difficult and realising you\'re better for it.',
         platformUrl: 'https://soundcloud.com/icaptainnemo/so-much-better'
       },
       {
-        id: 'off-my-chest', coverPath: 'assets/artworks/westgatecover.png',
+        id: 'off-my-chest', coverPath: 'assets/artworks/WestGateCover.jpg',
         title: 'Off My Chest', genre: 'Hip-Hop / Solo',
         roles: ['Production', 'Songwriting', 'Cover Art'],
-        note: 'Some things need to be said. A single off of an upcoming album titled "WEST G8" by our very own Westgate Records',
-        platformUrl: 'https://soundcloud.com/icaptainnemo/off-my-chest/s-90V50Mdqs8C?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing&si=f3c67e1697e2435fb9013490b248a78e'
+        note: 'Some things need to be said. A single off of an upcoming album titled "WEST G8" by our very own Westgate Records. Our submission for the IFP 50 Hour music challenge S16, placing top 5 worldwide in the Hip-Hop category.',
+        platformUrl: 'https://soundcloud.com/icaptainnemo/off-my-chest'
       }
     ];
 
     const VIDEOS = [
       {
         id: 'still-water', embedId: 'Fr7fe3NMcDw', title: 'The Last Soldier', type: 'Video Game Edit',
-        description: 'A short edit of the game "Tanki Online" — fast paced, punchy, and effects heavy. The edit is meant to capture the feeling of being the Last Soldier in the war that ends all wars, it\'s a meant to be a narrative driven, storyline based edit, with this acting as a prequel to a pre-existing edit.'
+        description: 'A short edit of the game "Tanki Online" — fast paced, punchy, and effects heavy. The edit is meant to capture the feeling of being the Last Soldier in the war that ends all wars, it\'s meant to be a narrative driven, storyline based edit, with this acting as a prequel to a pre-existing edit.'
       },
       {
         id: 'solstice-vis', embedId: 'vBqELrYxBTw', title: 'For Forever', type: 'Video Game Edit (Experimental)',
@@ -1392,11 +1423,11 @@
       },
       {
         id: 'process', embedId: 'LFOSXXttxHY', title: 'The Crew - Teaser', type: 'Album Teaser Video',
-        description: 'The Crew\s on the way, \'nuff said.'
+        description: 'The Crew\'s on the way, \'nuff said.'
       },
       {
-        id: 'reel-2024',embedId: 'G1eQBbp5H3U', title: 'Club Event - Cinematic Teaser', type: 'Cineamtic 3D Teaser',
-        description: 'A cinematic teaser for a college club event. Utlizied 3D animation, cinematic shots and large sounding music, designed to create an immersive and captivating preview of the event\'s atmosphere and vibe. Reached over 100k views on Instagram and was used as the main promotional video for the event.'
+        id: 'reel-2024',embedId: 'G1eQBbp5H3U', title: 'Club Event - Cinematic Teaser', type: 'Cinematic 3D Teaser',
+        description: 'A cinematic teaser for a college club event. Utilized 3D animation, cinematic shots and large sounding music, designed to create an immersive and captivating preview of the event\'s atmosphere and vibe. Reached over 100k views on Instagram and was used as the main promotional video for the event.'
       }
     ];
 
@@ -1623,7 +1654,11 @@
       const ch  = () => canvas.height / dpr();
 
       function resize() {
+        // Measure from the stylesheet size, not the one set last time.
+        canvas.style.width = canvas.style.height = '';
         const rect = canvas.parentElement.getBoundingClientRect();
+        // Hidden on narrow screens: keep the current size so it can come back.
+        if (!rect.width || !rect.height) return;
         const d = dpr();
         canvas.width  = rect.width  * d;
         canvas.height = rect.height * d;
